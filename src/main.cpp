@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <cstdio>
 #include <iostream>
 #include <string>
@@ -13,6 +14,30 @@ void readInputs(std::string& magic, std::string& siteAddress, std::string& usern
 
     printf("ENTER USERNAME OR EMAIL: ");
     std::getline(std::cin, username);
+}
+
+std::string normalizeAddress(const std::string& address)
+{
+    size_t beginDomain = 0;
+    const size_t protocolPos = address.find("://");
+    if(protocolPos != std::string::npos)
+        beginDomain = protocolPos + 3;
+
+    size_t endDomain = address.find_first_of("/#?", beginDomain);
+    if(endDomain == std::string::npos) endDomain = address.size();
+
+    return address.substr(beginDomain, endDomain - beginDomain);
+}
+
+std::string trim(const std::string& s)
+{
+    const std::size_t start = s.find_first_not_of(" \t\r\n");
+    if(start == std::string::npos)
+    {
+        return "";
+    }
+    const std::size_t end = s.find_last_not_of(" \t\r\n");
+    return s.substr(start, end - start + 1);
 }
 
 int main(int argc, char** argv)
@@ -32,6 +57,10 @@ int main(int argc, char** argv)
     std::string username;
 
     readInputs(magic, siteAddress, username);
+
+    magic = trim(magic);
+    siteAddress = trim(siteAddress);
+    username = trim(username);
 
     printf("Press ENTER key to exit");
     std::cin.get();
