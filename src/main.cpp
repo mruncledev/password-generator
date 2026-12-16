@@ -29,6 +29,23 @@ std::string normalizeAddress(const std::string& address)
     return address.substr(beginDomain, endDomain - beginDomain);
 }
 
+void appendField(std::string& out, const std::string& field)
+{
+    out += std::to_string(field.size());
+    out += "|";
+    out += field;
+}
+
+std::string buildInput(const std::string& magic, const std::string& address, const std::string& username)
+{
+    std::string combined;
+    appendField(combined, magic);
+    appendField(combined, address);
+    appendField(combined, username);
+
+    return combined;
+}
+
 std::string trim(const std::string& s)
 {
     const std::size_t start = s.find_first_not_of(" \t\r\n");
@@ -61,6 +78,10 @@ int main(int argc, char** argv)
     magic = trim(magic);
     siteAddress = trim(siteAddress);
     username = trim(username);
+
+    std::string inputString = buildInput(magic, siteAddress, username);
+
+    
 
     printf("Press ENTER key to exit");
     std::cin.get();
